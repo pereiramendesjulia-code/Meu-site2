@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de Trabalho - Guia Completo</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+}
+
+header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+header p {
+  opacity: 0.9;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  background: #111827;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  z-index: 100;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #334155;
+}
+
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  background: #38bdf8;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+#resultado {
+  margin-top: 15px;
+  padding: 15px;
+  background: #0b1220;
+  border-left: 5px solid #38bdf8;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111827;
+  margin-top: 40px;
+}
+
+/* ANIMAÇÃO */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 1s forwards;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="fade">
+  <h1>💼 Mundo do Trabalho</h1>
+  <p>Aprenda sobre profissões, direitos e carreira profissional</p>
+</header>
+
+<nav>
+  <a href="#profissoes">Profissões</a>
+  <a href="#direitos">Direitos</a>
+  <a href="#curriculo">Currículo</a>
+  <a href="#dicas">Dicas</a>
+</nav>
+
+<section id="profissoes" class="fade">
+  <h2>💼 Profissões</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>👩‍⚕️ Saúde</h3>
+      <p>Médicos, enfermeiros e profissionais que cuidam das pessoas.</p>
+    </div>
+
+    <div class="card">
+      <h3>💻 Tecnologia</h3>
+      <p>Programadores, designers e analistas de sistemas.</p>
+    </div>
+
+    <div class="card">
+      <h3>📚 Educação</h3>
+      <p>Professores que formam novas gerações.</p>
+    </div>
+
+    <div class="card">
+      <h3>🏗️ Engenharia</h3>
+      <p>Criação de construções, máquinas e projetos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="direitos" class="fade">
+  <h2>⚖️ Direitos do Trabalhador</h2>
+  <div class="card">
+    <p>✔ Carteira assinada</p>
+    <p>✔ 13º salário</p>
+    <p>✔ Férias remuneradas</p>
+    <p>✔ Salário mínimo</p>
+    <p>✔ FGTS</p>
+  </div>
+</section>
+
+<section id="curriculo" class="fade">
+  <h2>📄 Criar Currículo</h2>
+
+  <div class="card">
+    <input id="nome" placeholder="Seu nome">
+    <input id="idade" placeholder="Sua idade">
+    <input id="objetivo" placeholder="Objetivo profissional">
+
+    <button onclick="gerar()">Gerar Currículo</button>
+
+    <div id="resultado"></div>
+  </div>
+</section>
+
+<section id="dicas" class="fade">
+  <h2>📌 Dicas para o trabalho</h2>
+
+  <div class="grid">
+    <div class="card">✔ Seja responsável</div>
+    <div class="card">✔ Tenha pontualidade</div>
+    <div class="card">✔ Aprenda sempre</div>
+    <div class="card">✔ Trabalhe em equipe</div>
+  </div>
+</section>
+
+<footer>
+  <p>✨ Site escolar - Mundo do Trabalho © 2026</p>
+</footer>
+
+<script>
+function gerar() {
+  let nome = document.getElementById("nome").value;
+  let idade = document.getElementById("idade").value;
+  let objetivo = document.getElementById("objetivo").value;
+
+  document.getElementById("resultado").innerHTML =
+  `
+  <h3>📄 Currículo Gerado</h3>
+  <p><b>Nome:</b> ${nome}</p>
+  <p><b>Idade:</b> ${idade}</p>
+  <p><b>Objetivo:</b> ${objetivo}</p>
+  `;
+}
+
+/* animação simples ao scroll */
+const elements = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+  elements.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.style.opacity = 1;
+      el.style.transform = "translateY(0)";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
